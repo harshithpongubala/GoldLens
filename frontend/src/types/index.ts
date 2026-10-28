@@ -25,7 +25,7 @@ export interface ComparisonMatrixItem {
   spread_vs_benchmark_10g: number;
   relative_diff_pct: number;
   z_score: number | null;
-  status: 'BENCHMARK' | 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT';
+  status: 'BENCHMARK' | 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT' | 'INSUFFICIENT_HISTORY';
   volume: number;
   open_interest: number;
   expiry: string;
@@ -54,7 +54,7 @@ export interface ComparisonPoint {
   z_score: number | null;
   upper_band: number | null;
   lower_band: number | null;
-  status: 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT';
+  status: 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT' | 'INSUFFICIENT_HISTORY';
   has_sufficient_history?: boolean;
   signal_explanation: string;
 }
@@ -70,10 +70,11 @@ export interface ComparisonSummary {
   current_spread_10g: number;
   current_diff_pct: number;
   current_z_score: number | null;
-  current_status: 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT';
+  current_status: 'NORMAL' | 'ELEVATED' | 'HIGH_DEVIATION' | 'SNAPSHOT_ONLY' | 'SNAPSHOT' | 'INSUFFICIENT_HISTORY';
   current_explanation: string;
   history: ComparisonPoint[];
 }
+
 
 export interface SignalItem {
   id: string;
