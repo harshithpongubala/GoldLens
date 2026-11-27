@@ -8,10 +8,17 @@ echo   GoldLens — Development Mode Launch (Vite Dev Server)
 echo ===============================================================================
 echo.
 
-set "PYTHON_EXE=python.exe"
-where python.exe >nul 2>&1
+set "PYTHON_EXE=python"
+where python >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
-    if exist "c:\Users\rahul\anaconda3\python.exe" set "PYTHON_EXE=c:\Users\rahul\anaconda3\python.exe"
+    where py >nul 2>&1
+    if %ERRORLEVEL% EQU 0 (
+        set "PYTHON_EXE=py"
+    ) else (
+        echo [ERROR] Python not found. Please install Python 3.10+ and ensure it is added to your PATH.
+        pause
+        exit /b 1
+    )
 )
 
 :: 1. Ensure backend is running on 8000
