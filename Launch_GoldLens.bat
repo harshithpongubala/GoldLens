@@ -2,13 +2,13 @@
 title GoldLens — Commodity Derivatives Intelligence Platform
 cd /d "%~dp0"
 
-set "PYTHON_EXE=c:\Users\rahul\anaconda3\python.exe"
-if not exist "%PYTHON_EXE%" (
-    where python.exe >nul 2>&1
-    if %ERRORLEVEL% EQU 0 (
-        set "PYTHON_EXE=python.exe"
+set "PYTHON_EXE=python.exe"
+where python.exe >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    if exist "c:\Users\rahul\anaconda3\python.exe" (
+        set "PYTHON_EXE=c:\Users\rahul\anaconda3\python.exe"
     ) else (
-        echo [ERROR] Python not found. Please install Python.
+        echo [ERROR] Python not found. Please install Python 3.10+.
         pause
         exit /b 1
     )

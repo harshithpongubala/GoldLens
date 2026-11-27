@@ -8,8 +8,11 @@ echo   GoldLens — Development Mode Launch (Vite Dev Server)
 echo ===============================================================================
 echo.
 
-set "PYTHON_EXE=c:\Users\rahul\anaconda3\python.exe"
-if not exist "%PYTHON_EXE%" set "PYTHON_EXE=python.exe"
+set "PYTHON_EXE=python.exe"
+where python.exe >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    if exist "c:\Users\rahul\anaconda3\python.exe" set "PYTHON_EXE=c:\Users\rahul\anaconda3\python.exe"
+)
 
 :: 1. Ensure backend is running on 8000
 set "BACKEND_RUNNING=0"
@@ -32,7 +35,7 @@ for /f "tokens=5" %%p in ('netstat -aon ^| findstr "LISTENING" ^| findstr ":5173
 
 if %VITE_RUNNING% EQU 0 (
     echo [*] Starting Vite development server on http://127.0.0.1:5173 ...
-    start "GoldLens_Frontend_Dev" /min cmd /c "set PATH=c:\Users\rahul\nodejs_bin;!PATH! && cd /d %~dp0frontend && node node_modules\vite\dist\node\cli.js --port 5173 --host 127.0.0.1"
+    start "GoldLens_Frontend_Dev" /min cmd /c "cd /d %~dp0frontend && npm run dev -- --port 5173 --host 127.0.0.1"
 ) else (
     echo [*] Vite dev server is already running on port 5173.
 )

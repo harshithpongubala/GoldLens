@@ -1,7 +1,9 @@
+import os
 import pandas as pd
 from normalization import CONTRACT_SPECS, normalize_price
 
-df = pd.read_csv('c:/Users/rahul/goldlens/data/genuine/BhavCopyDateWise_27102026.csv')
+base_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'genuine', 'BhavCopyDateWise_27102026.csv')
+df = pd.read_csv(base_path)
 
 print(f"Total valid gold records: {len(df)}")
 unique_dates = df['Date'].unique().tolist()

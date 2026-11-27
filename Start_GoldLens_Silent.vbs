@@ -10,7 +10,7 @@ http.Send
 
 If http.Status <> 200 Then
     ' Start server in background
-    cmd = """" & "c:\Users\rahul\anaconda3\python.exe" & """ -m uvicorn main:app --host 127.0.0.1 --port 8000"
+    cmd = "python -m uvicorn main:app --host 127.0.0.1 --port 8000"
     WshShell.CurrentDirectory = scriptDir & "\backend"
     WshShell.Run cmd, 0, False
     WScript.Sleep 2500
